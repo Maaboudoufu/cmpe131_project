@@ -12,12 +12,18 @@ async fn main() {
 
     env.add_template("index.html", include_str!("../templates/index.html"))
         .unwrap();
+    env.add_template("signup.html", include_str!("../templates/signup.html"))
+        .unwrap();
+    env.add_template("login.html", include_str!("../templates/login.html"))
+        .unwrap();
 
     // arc multi-thread
     let env = Arc::new(env);
     // axum http handlers
     let app = Router::new()
         .route("/", get(routes::pages::home_handler))
+        .route("/signup", get(routes::pages::signup_handler))
+        .route("/login", get(routes::pages::login_handler))
         .route("/health", get(routes::health::health))
         .nest_service("/static/images", ServeDir::new("./static/images"))
         .with_state(env);

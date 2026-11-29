@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" role="img" aria-labelledby="t">
+  <title id="t">A duck in a graduation cap playing a guitar, saying "I teach quacking. Looking for literally anything else."</title>
+
+  <!-- speech bubble -->
+  <g transform="rotate(-3 200 70)">
+    <rect x="40" y="18" width="320" height="104" rx="18" fill="#fff" stroke="#142443" stroke-width="4"/>
+    <path d="M196 120 L180 156 L224 120 Z" fill="#fff" stroke="#142443" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="182" y="116" width="40" height="8" fill="#fff"/>
+    <text x="200" y="62" text-anchor="middle" font-family="Archivo, system-ui, sans-serif" font-weight="800" font-size="26" fill="#142443">I teach quacking.</text>
+    <text x="200" y="96" text-anchor="middle" font-family="Archivo, system-ui, sans-serif" font-size="18" fill="#4e5a74">Will trade for literally anything.</text>
+  </g>
+
+  <!-- shadow -->
+  <ellipse cx="200" cy="440" rx="130" ry="14" fill="#142443" opacity="0.12"/>
+
+  <!-- feet -->
+  <path d="M150 420 l-28 18 h56 z" fill="#f08c2e" stroke="#142443" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M250 420 l-28 18 h56 z" fill="#f08c2e" stroke="#142443" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- body -->
+  <ellipse cx="200" cy="350" rx="118" ry="88" fill="#f4c542" stroke="#142443" stroke-width="4"/>
+
+  <!-- head -->
+  <circle cx="205" cy="240" r="62" fill="#f4c542" stroke="#142443" stroke-width="4"/>
+
+  <!-- beak -->
+  <path d="M250 250 q46 -6 52 12 q-24 20 -56 6 z" fill="#f08c2e" stroke="#142443" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M252 262 q24 4 46 0" fill="none" stroke="#142443" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- googly eyes, slightly wrong on purpose -->
+  <circle cx="200" cy="226" r="17" fill="#fff" stroke="#142443" stroke-width="4"/>
+  <circle cx="206" cy="232" r="7" fill="#142443"/>
+  <circle cx="240" cy="222" r="13" fill="#fff" stroke="#142443" stroke-width="4"/>
+  <circle cx="236" cy="216" r="5" fill="#142443"/>
+
+  <!-- blush -->
+  <ellipse cx="180" cy="262" rx="10" ry="6" fill="#f6c4d2"/>
+
+  <!-- graduation cap, sliding off -->
+  <g transform="rotate(-14 205 178)">
+    <rect x="178" y="170" width="54" height="22" fill="#24429b" stroke="#142443" stroke-width="4"/>
+    <path d="M140 172 L205 148 L270 172 L205 196 Z" fill="#24429b" stroke="#142443" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M205 172 L262 186 L262 214" fill="none" stroke="#f4c542" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="262" cy="218" r="6" fill="#f4c542" stroke="#142443" stroke-width="3"/>
+  </g>
+
+  <!-- guitar -->
+  <g transform="rotate(-28 200 350)">
+    <rect x="232" y="338" width="88" height="16" rx="3" fill="#8a5a2b" stroke="#142443" stroke-width="4"/>
+    <rect x="316" y="330" width="28" height="32" rx="5" fill="#5c3b1c" stroke="#142443" stroke-width="4"/>
+    <path d="M110 346 c0 -40 50 -46 64 -24 c14 -22 64 -16 64 24 c0 40 -50 46 -64 24 c-14 22 -64 16 -64 -24 z" fill="#bee3b5" stroke="#142443" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="186" cy="346" r="13" fill="#142443"/>
+    <line x1="150" y1="342" x2="330" y2="342" stroke="#142443" stroke-width="1.5"/>
+    <line x1="150" y1="350" x2="330" y2="350" stroke="#142443" stroke-width="1.5"/>
+  </g>
+
+  <!-- wing strumming -->
+  <path d="M118 330 q-30 40 10 66 q30 4 52 -22" fill="#f4c542" stroke="#142443" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- music notes -->
+  <g fill="#24429b">
+    <circle cx="70" cy="250" r="9"/>
+    <rect x="76" y="210" width="4" height="40"/>
+    <path d="M80 210 q14 6 12 22 q-4 -10 -12 -10 z"/>
+    <circle cx="336" cy="300" r="8"/>
+    <rect x="341" y="266" width="4" height="34"/>
+  </g>
+</svg>
