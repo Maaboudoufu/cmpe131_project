@@ -6,3 +6,13 @@ pub async fn home_handler(State(env): State<Arc<Environment<'static>>>) -> Html<
     let html = env.get_template("index.html").unwrap().render(()).unwrap();
     Html(html)
 }
+
+pub async fn signup_handler(State(env): State<Arc<Environment<'static>>>) -> Html<String> {
+    let html = env.get_template("signup.html").unwrap().render(()).unwrap();
+    Html(html)
+}
+
+pub async fn login_handler(State(env): State<Arc<Environment<'static>>>) -> Html<String> {
+    let html = env.get_template("login.html").unwrap().render(()).unwrap();
+    Html(html)
+}

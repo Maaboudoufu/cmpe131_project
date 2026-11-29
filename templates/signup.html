@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up · LearnSwap</title>
+    <meta name="description" content="Create a LearnSwap account and post your first flyer.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --board: #24429b;
+            --board-text: #cbd6f6;
+            --ink: #142443;
+            --ink-soft: #4e5a74;
+            --line: #e2e6ef;
+            --gold: #f4c542;
+            --mint: #bee3b5;
+            --pink: #f6c4d2;
+            --error: #b42318;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #fff;
+            color: var(--ink);
+            font-family: "Archivo", system-ui, sans-serif;
+            font-size: 1.0625rem;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: inherit; }
+
+        .wrap {
+            max-width: 76rem;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        :focus-visible { outline: 3px solid var(--board); outline-offset: 3px; }
+        .board :focus-visible { outline-color: var(--gold); }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.375rem;
+            border: 0;
+            border-radius: 6px;
+            font: inherit;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 120ms ease, transform 80ms ease-out;
+        }
+
+        .btn:active { transform: scale(0.97); }
+
+        .btn-gold { background: var(--gold); color: var(--ink); }
+        .btn-gold:hover { background: #f8d466; }
+
+        .btn-blue { background: var(--board); color: #fff; }
+        .btn-blue:hover { background: #1c3684; }
+
+        /* Board: header + intro share the blue */
+        .board {
+            background: var(--board);
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 4.5rem;
+        }
+
+        .logo {
+            font-size: 1.375rem;
+            font-weight: 800;
+            font-stretch: 112%;
+            letter-spacing: -0.01em;
+            text-decoration: none;
+        }
+
+        .topbar nav {
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+            font-size: 0.9375rem;
+        }
+
+        .topbar nav a {
+            color: var(--board-text);
+            text-decoration: none;
+        }
+
+        .topbar nav a:hover { color: #fff; }
+
+        h1, .flyer-title {
+            font-weight: 800;
+            font-stretch: 68%;
+            margin: 0;
+        }
+
+        .intro { padding: 3rem 0 9rem; }
+
+        h1 {
+            font-size: clamp(2.75rem, 5.5vw, 4.5rem);
+            line-height: 0.92;
+            letter-spacing: -0.01em;
+        }
+
+        .lede {
+            max-width: 32rem;
+            margin: 1.25rem 0 0;
+            font-size: 1.1875rem;
+            color: var(--board-text);
+            text-wrap: pretty;
+        }
+
+        /* Form sheet, pinned over the board like a flyer */
+        .sheet-wrap {
+            display: grid;
+            grid-template-columns: minmax(0, 40rem) 1fr;
+            gap: 3rem;
+            margin-top: -6rem;
+            padding-bottom: 5rem;
+        }
+
+        .sheet, .side { align-self: start; min-width: 0; }
+
+        /* Live flyer: fills itself in from the form */
+        .flyer {
+            --sheet: var(--mint);
+            position: relative;
+            max-width: 17rem;
+            margin: 0 auto;
+            color: var(--ink);
+            filter: drop-shadow(0 10px 14px rgba(8, 18, 48, 0.3));
+            transform: rotate(-1.5deg);
+        }
+
+        .flyer .tape {
+            width: 5rem;
+            transform: translateX(-50%) rotate(-3deg);
+            background: rgba(255, 251, 232, 0.6);
+            z-index: 1;
+        }
+
+        .flyer-body {
+            background: var(--sheet);
+            padding: 1.375rem 1.125rem 1rem;
+            overflow-wrap: anywhere;
+            transition: background-color 150ms ease;
+        }
+
+        .flyer-body p { margin: 0.5rem 0 0; font-size: 0.875rem; line-height: 1.4; }
+
+        .flyer-body .flyer-title { margin: 0; font-size: 1.75rem; line-height: 0.95; }
+
+        .flyer-body .by { margin-top: 0.875rem; font-weight: 700; }
+
+        .by small {
+            display: block;
+            font-weight: 400;
+            font-size: 0.75rem;
+            color: var(--ink-soft);
+        }
+
+        .tabs { display: flex; }
+
+        .tab {
+            flex: 1;
+            height: 6.5rem;
+            padding: 0.375rem 0;
+            border: 0;
+            border-top: 1.5px dashed rgba(20, 36, 67, 0.35);
+            border-left: 1.5px dashed rgba(20, 36, 67, 0.35);
+            background: var(--sheet);
+            color: var(--ink);
+            font: 600 0.6875rem/1 "Archivo", system-ui, sans-serif;
+            white-space: nowrap;
+            overflow: hidden;
+            writing-mode: vertical-rl;
+            transform-origin: top center;
+            cursor: pointer;
+            transition: background-color 150ms ease;
+        }
+
+        .tab:first-child { border-left: 0; }
+
+        .paper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.625rem;
+            margin: 1.5rem 0 0;
+            font-size: 0.875rem;
+            color: var(--ink-soft);
+        }
+
+        .swatch {
+            width: 1.75rem;
+            height: 1.75rem;
+            padding: 0;
+            border: 1.5px solid rgba(20, 36, 67, 0.35);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--board); }
+
+        .flyer-note {
+            margin: 0.75rem auto 0;
+            max-width: 22rem;
+            font-size: 0.875rem;
+            text-align: center;
+            color: var(--ink-soft);
+        }
+
+        .all-gone { margin-top: 1rem; text-align: center; }
+        .all-gone[hidden] { display: none; }
+        .all-gone p { margin: 0 0 0.625rem; font-weight: 700; }
+        .all-gone .btn { padding: 0.5rem 1rem; font-size: 0.9375rem; }
+
+        /* Duck fills the space under the flyer */
+        .mascot {
+            margin: 3rem 0 0;
+            text-align: center;
+        }
+
+        .mascot img {
+            width: 100%;
+            max-width: 18rem;
+            height: auto;
+            transform: rotate(2deg);
+        }
+
+        .mascot figcaption {
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--ink-soft);
+        }
+
+        @media (max-width: 900px) {
+            .sheet-wrap { grid-template-columns: 1fr; }
+            .mascot { display: none; }
+        }
+
+        .sheet {
+            position: relative;
+            max-width: 40rem;
+            background: #fff;
+            padding: 2.5rem 2.25rem 2.25rem;
+            border: 1px solid var(--line);
+            box-shadow: 0 12px 28px rgba(8, 18, 48, 0.18);
+        }
+
+        .tape {
+            position: absolute;
+            top: -0.75rem;
+            left: 50%;
+            width: 6rem;
+            height: 1.5rem;
+            transform: translateX(-50%) rotate(-2deg);
+            background: rgba(244, 197, 66, 0.55);
+        }
+
+        fieldset {
+            margin: 0;
+            padding: 0;
+            border: 0;
+        }
+
+        fieldset + fieldset {
+            margin-top: 2rem;
+            padding-top: 1.75rem;
+            border-top: 1px dashed var(--line);
+        }
+
+        legend {
+            padding: 0;
+            font-size: 1.25rem;
+            font-weight: 800;
+            font-stretch: 68%;
+            line-height: 1.1;
+        }
+
+        legend + .hint { margin: 0.25rem 0 0; }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .field { margin-top: 1.125rem; }
+
+        label {
+            display: block;
+            margin-bottom: 0.375rem;
+            font-size: 0.9375rem;
+            font-weight: 700;
+        }
+
+        .hint {
+            display: block;
+            margin-top: 0.375rem;
+            font-size: 0.8125rem;
+            color: var(--ink-soft);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.6875rem 0.875rem;
+            border: 1.5px solid #c9d0de;
+            border-radius: 6px;
+            background: #fff;
+            color: var(--ink);
+            font: inherit;
+            font-size: 1rem;
+        }
+
+        textarea { min-height: 5.5rem; resize: vertical; }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--board);
+            box-shadow: 0 0 0 3px rgba(36, 66, 155, 0.18);
+        }
+
+        .field.invalid input, .field.invalid textarea { border-color: var(--error); }
+
+        .error {
+            display: none;
+            margin-top: 0.375rem;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--error);
+        }
+
+        .field.invalid .error { display: block; }
+
+        .check {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.625rem;
+            margin-top: 1.75rem;
+            font-size: 0.9375rem;
+        }
+
+        .check input {
+            width: 1.125rem;
+            height: 1.125rem;
+            margin: 0.2rem 0 0;
+            flex: none;
+            accent-color: var(--board);
+        }
+
+        .check label { margin: 0; font-weight: 400; }
+        .check.invalid label { color: var(--error); }
+
+        .submit {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem 1.5rem;
+            margin-top: 1.75rem;
+        }
+
+        .submit p { margin: 0; font-size: 0.9375rem; color: var(--ink-soft); }
+
+        footer {
+            padding: 1.5rem 0 2rem;
+            border-top: 1px solid var(--line);
+            color: var(--ink-soft);
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 560px) {
+            .wrap { padding: 0 1rem; }
+            .sheet-wrap { padding-bottom: 3rem; }
+            .intro { padding: 2rem 0 8rem; }
+            .sheet { padding: 2.25rem 1.25rem 1.5rem; }
+            .row { grid-template-columns: 1fr; gap: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .btn { transition: none; }
+            .btn:active { transform: none; }
+            .flyer-body, .tab { transition: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="board">
+        <div class="wrap">
+
+            <header class="topbar">
+                <a href="/" class="logo">LearnSwap</a>
+                <nav>
+                    <a href="/login">Log in</a>
+                </nav>
+            </header>
+
+            <section class="intro">
+                <h1>Make your first flyer.</h1>
+                <p class="lede">
+                    Tell us what you can teach. Once you're in, browse what
+                    other students offer and pick what you want to learn.
+                </p>
+            </section>
+
+        </div>
+    </div>
+
+    <main class="wrap sheet-wrap">
+        <form class="sheet" id="signup-form" method="post" action="/signup" novalidate>
+            <span class="tape" aria-hidden="true"></span>
+
+            <fieldset>
+                <legend>About you</legend>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="first-name">First name</label>
+                        <input id="first-name" name="first_name" type="text" autocomplete="given-name" required>
+                        <span class="error">Enter your first name.</span>
+                    </div>
+                    <div class="field">
+                        <label for="last-name">Last name</label>
+                        <input id="last-name" name="last_name" type="text" autocomplete="family-name" required>
+                        <span class="error">Enter your last name.</span>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="email">School email</label>
+                    <input id="email" name="email" type="email" autocomplete="email" placeholder="you@sjsu.edu" required>
+                    <span class="error">Enter a valid email address.</span>
+                </div>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-hint">
+                        <span class="hint" id="password-hint">At least 8 characters.</span>
+                        <span class="error">Use at least 8 characters.</span>
+                    </div>
+                    <div class="field">
+                        <label for="confirm-password">Confirm password</label>
+                        <input id="confirm-password" name="confirm_password" type="password" autocomplete="new-password" required>
+                        <span class="error">Passwords don't match.</span>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>What you can teach</legend>
+                <p class="hint">You can change this later.</p>
+
+                <div class="field">
+                    <label for="teach">I can teach</label>
+                    <textarea id="teach" name="teach" placeholder="Calculus II, intro Python, film photography…" required></textarea>
+                    <span class="error">Add at least one thing you can teach.</span>
+                </div>
+            </fieldset>
+
+            <div class="check field">
+                <input id="agree" name="agree" type="checkbox" required>
+                <label for="agree">I'm a current student and I'll show up for the swaps I agree to.</label>
+            </div>
+
+            <div class="submit">
+                <button type="submit" class="btn btn-blue">Create account</button>
+                <p>Already have an account? <a href="/login">Log in</a></p>
+            </div>
+        </form>
+
+        <div class="side">
+            <article class="flyer" id="flyer">
+                <span class="tape" aria-hidden="true"></span>
+                <div class="flyer-body">
+                    <p class="flyer-title" id="flyer-title"></p>
+                    <p id="flyer-text"></p>
+                    <p class="by"><small>Ask for</small><span id="flyer-name"></span></p>
+                </div>
+                <div class="tabs" aria-hidden="true">
+                    <button class="tab" type="button" tabindex="-1"></button>
+                    <button class="tab" type="button" tabindex="-1"></button>
+                    <button class="tab" type="button" tabindex="-1"></button>
+                    <button class="tab" type="button" tabindex="-1"></button>
+                    <button class="tab" type="button" tabindex="-1"></button>
+                    <button class="tab" type="button" tabindex="-1"></button>
+                </div>
+            </article>
+
+            <div class="paper">
+                <span>Paper</span>
+                <button class="swatch" type="button" style="background: #bee3b5" data-color="#bee3b5" aria-label="Mint paper" aria-pressed="true"></button>
+                <button class="swatch" type="button" style="background: #f4c542" data-color="#f4c542" aria-label="Gold paper" aria-pressed="false"></button>
+                <button class="swatch" type="button" style="background: #f6c4d2" data-color="#f6c4d2" aria-label="Pink paper" aria-pressed="false"></button>
+                <button class="swatch" type="button" style="background: #fff" data-color="#fff" aria-label="White paper" aria-pressed="false"></button>
+            </div>
+
+            <p class="flyer-note">This flyer fills itself in as you type. Go on, tear off a tab.</p>
+
+            <div class="all-gone" id="all-gone" role="status" hidden>
+                <p>All your tabs are gone. Look at you, in demand.</p>
+                <button class="btn btn-blue" id="print-more" type="button">Print more tabs</button>
+            </div>
+
+            <figure class="mascot">
+                <img src="/static/images/signup-duck.svg" width="400" height="460"
+                     alt="A duck in a graduation cap playing guitar, saying: I teach quacking. Will trade for literally anything.">
+                <figcaption>Be more useful than this duck. Low bar.</figcaption>
+            </figure>
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap">LearnSwap is a CMPE 131 class project.</div>
+    </footer>
+
+    <script>
+        // Client-side checks before the form is sent
+        var form = document.getElementById("signup-form");
+        var password = document.getElementById("password");
+        var confirmPassword = document.getElementById("confirm-password");
+
+        function check(input) {
+            var ok = input.checkValidity();
+            if (input === confirmPassword) ok = ok && input.value === password.value;
+            input.closest(".field").classList.toggle("invalid", !ok);
+            input.setAttribute("aria-invalid", ok ? "false" : "true");
+            return ok;
+        }
+
+        form.querySelectorAll("input, textarea").forEach(function (input) {
+            input.addEventListener("blur", function () { if (input.value) check(input); });
+            input.addEventListener("input", function () {
+                if (input.closest(".field").classList.contains("invalid")) check(input);
+            });
+        });
+
+        form.addEventListener("submit", function (event) {
+            var firstBad = null;
+            form.querySelectorAll("input, textarea").forEach(function (input) {
+                if (!check(input) && !firstBad) firstBad = input;
+            });
+            if (firstBad) {
+                event.preventDefault();
+                firstBad.focus();
+            }
+        });
+
+        // Live flyer: the form's name and skills fill it in as you type
+        var flyer = document.getElementById("flyer");
+        var firstName = document.getElementById("first-name");
+        var teach = document.getElementById("teach");
+        var tabs = flyer.querySelectorAll(".tab");
+        var allGone = document.getElementById("all-gone");
+        var tabsLeft = tabs.length;
+
+        function shorten(text, max) {
+            return text.length > max ? text.slice(0, max - 1).trim() + "…" : text;
+        }
+
+        function updateFlyer() {
+            var name = firstName.value.trim();
+            var skills = teach.value.split(/[,\n]/).map(function (s) { return s.trim(); }).filter(Boolean);
+            var text = "Start typing and your flyer shows up here.";
+            if (skills.length > 1) text = "Also: " + skills.slice(1).join(", ");
+            else if (skills.length) text = "Ask me anything about it.";
+
+            document.getElementById("flyer-title").textContent = shorten(skills[0] || "Your skill here", 40);
+            document.getElementById("flyer-text").textContent = shorten(text, 90);
+            document.getElementById("flyer-name").textContent = shorten(name || "You", 24);
+            tabs.forEach(function (tab) {
+                tab.textContent = shorten(skills[0] || "Your skill", 10) + " · " + shorten(name || "You", 7);
+            });
+        }
+
+        firstName.addEventListener("input", updateFlyer);
+        teach.addEventListener("input", updateFlyer);
+        updateFlyer();
+
+        // Paper color
+        var swatches = document.querySelectorAll(".swatch");
+        swatches.forEach(function (swatch) {
+            swatch.addEventListener("click", function () {
+                flyer.style.setProperty("--sheet", swatch.dataset.color);
+                swatches.forEach(function (s) { s.setAttribute("aria-pressed", s === swatch ? "true" : "false"); });
+            });
+        });
+
+        // Tear-off tabs: click one and it drops off the flyer
+        tabs.forEach(function (tab) {
+            tab.addEventListener("click", function () {
+                tab.disabled = true;
+                var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+                var frames = reduce
+                    ? [ { opacity: 1 }, { opacity: 0 } ]
+                    : [ { transform: "none", opacity: 1 }, { transform: "translate(4px, 3.5rem) rotate(14deg)", opacity: 0 } ];
+                tab.animate(frames, { duration: reduce ? 150 : 450, easing: "cubic-bezier(0.5, 0, 0.75, 0)", fill: "forwards" })
+                    .onfinish = function () {
+                        tab.style.visibility = "hidden";
+                        tabsLeft--;
+                        if (tabsLeft === 0) allGone.hidden = false;
+                    };
+            });
+        });
+
+        document.getElementById("print-more").addEventListener("click", function () {
+            tabs.forEach(function (tab) {
+                tab.getAnimations().forEach(function (a) { a.cancel(); });
+                tab.style.visibility = "";
+                tab.disabled = false;
+            });
+            tabsLeft = tabs.length;
+            allGone.hidden = true;
+        });
+    </script>
+
+</body>
+</html>
