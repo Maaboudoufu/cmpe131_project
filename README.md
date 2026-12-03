@@ -63,3 +63,15 @@ Dockerfile         Multi-stage build
 docker build -t learnswap .
 docker run -d -p 80:3000 -v learnswap-data:/app/data learnswap
 ```
+
+## Docker Compose
+
+```bash
+docker compose up -d
+```
+
+## Kubernetes
+
+```bash
+kubectl apply -f kubernetes.yaml
+```
