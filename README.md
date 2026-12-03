@@ -12,9 +12,9 @@ frontend build step.
 
 - Create an account, then log in and out.
 - Set up a profile with the skills you can teach and the ones you want to learn.
-- Browse and search other members.
+- Browse and serach other members.
 - Get matched with people where the trade goes both ways.
-- Everything is saved in a database.
+- Everything is saved in a SQLite database (`learnswap.db`).
 
 ## Run locally
 
@@ -30,6 +30,12 @@ Then open <http://localhost:3000>. The port is hard-coded in `src/main.rs` for n
 | --- | --- |
 | `GET /` | Homepage (`templates/index.html`) |
 | `GET /health` | Plain-text health check |
+| `GET /signup` `POST /signup` | Create an account |
+| `GET /login` `POST /login` | Log in |
+| `POST /logout` | Log out |
+| `GET /profile` `POST /profile` | View and edit your skills |
+| `GET /members` | Browse and search members |
+| `GET /matches` | See people you can trade with |
 | `GET /static/images/*` | Files from `static/images/` |
 
 Templates get compiled into the binary, so you have to restart the server to see
@@ -39,7 +45,9 @@ template changes.
 
 ```
 src/main.rs        Template setup, routes, server start
-src/routes/        Request handlers (pages.rs, health.rs)
+src/models.rs      User type and skill parsing
+src/db.rs          SQLite access (users, sessions, matches)
+src/routes/        Request handlers (pages.rs, auth.rs, health.rs)
 templates/         HTML templates
 static/images/     Images
 Dockerfile         Multi-stage build
