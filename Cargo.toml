@@ -5,6 +5,11 @@ edition = "2024"
 
 [dependencies]
 axum = "0.8.9"
-minijinja = "3.0.4"
+minijinja = { version = "3.0.4", features = ["serde"] }
 tokio = { version = "1.54.1", features = ["full"] }
 tower-http = { version = "0.7.1", features = ["fs"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+bcrypt = "0.15"
+uuid = { version = "1", features = ["v4"] }
+serde = { version = "1", features = ["derive"] }
+
