@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Members — LearnSwap{% endblock %}
+{% block content %}
+<h1>Members</h1>
+<p class="sub">Browse other students and see what they can teach.</p>
+<form method="get" action="/members" class="search-form">
+    <input name="q" value="{{ q }}" placeholder="Search by name or skill">
+    <button class="btn btn-blue" type="submit">Search</button>
+</form>
+<ul class="cards">
+    {% for m in members %}
+    <li class="card">
+        <h2>{{ m.username }}</h2>
+        <p><strong>Teaches:</strong> {{ m.teach | join(", ") }}</p>
+        <p><strong>Wants:</strong> {{ m.want | join(", ") }}</p>
+    </li>
+    {% else %}
+    <p>No members found.</p>
+    {% endfor %}
+</ul>
+{% endblock %}

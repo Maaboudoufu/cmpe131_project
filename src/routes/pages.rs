@@ -1,7 +1,7 @@
 use super::{current_user, render, Ctx};
 use crate::{AppState, models::skills_to_string};
 use axum::{
-    extract::State,
+    extract::{Query, State},
     http::HeaderMap,
     response::{Html, Redirect},
     Form,
@@ -75,6 +75,29 @@ pub async fn profile_post(
         return Err(Html(render(&state, "profile.html", ctx)));
     }
     Ok(Redirect::to("/profile"))
+}
+
+#[derive(Deserialize, Default)]
+pub struct SearchParams {
+    q: Option<String>,
+}
+
+pub async fn members_page(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Query(params): Query<SearchParams>,
+) -> Html<String> {
+    let q = params.q.unwrap_or_default();
+    let user = current_user(&state, &headers);
+    let mut members = state.db.list_members(&q).unwrap_or_default();
+    members.retain(|m| Some(m.id) != user.as_ref().map(|u| u.id));
+    let ctx = Ctx {
+        user,
+        members,
+        q: q.clone(),
+        ..Default::default()
+    };
+    Html(render(&state, "members.html", ctx))
 }
 
 // helper used by auth handlers to render an error page
