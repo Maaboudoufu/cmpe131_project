@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Sign up — LearnSwap{% endblock %}
+{% block content %}
+<h1>Create your account</h1>
+<p class="sub">Join LearnSwap and start listing what you can teach.</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form class="stacked" method="post" action="/signup">
+    <label>Username
+        <input name="username" required minlength="2" autocomplete="username">
+    </label>
+    <label>Password
+        <input type="password" name="password" required minlength="4" autocomplete="new-password">
+    </label>
+    <button class="btn btn-gold" type="submit">Sign up</button>
+</form>
+<p>Already have an account? <a href="/login">Log in</a></p>
+{% endblock %}

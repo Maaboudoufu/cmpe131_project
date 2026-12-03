@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Log in — LearnSwap{% endblock %}
+{% block content %}
+<h1>Log in</h1>
+<p class="sub">Welcome back. Swap in for an hour of what you know.</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form class="stacked" method="post" action="/login">
+    <label>Username
+        <input name="username" required autocomplete="username">
+    </label>
+    <label>Password
+        <input type="password" name="password" required autocomplete="current-password">
+    </label>
+    <button class="btn btn-gold" type="submit">Log in</button>
+</form>
+<p>No account yet? <a href="/signup">Sign up</a></p>
+{% endblock %}

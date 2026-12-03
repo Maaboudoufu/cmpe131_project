@@ -101,6 +101,7 @@
         }
 
         .topbar nav a:not(.btn):hover { color: #fff; }
+        .topbar form { display: inline; }
         .topbar .btn { padding: 0.5rem 1rem; }
 
         .hero {
@@ -304,8 +305,13 @@
                 <a href="/" class="logo">LearnSwap</a>
                 <nav>
                     <a href="#how-it-works" class="hide-sm">How it works</a>
-                    <a href="#">Log in</a>
-                    <a href="#" class="btn btn-gold">Sign up</a>
+                    {% if user %}
+                    <a href="/profile">{{ user.username }}</a>
+                    <form method="post" action="/logout"><button type="submit" class="btn btn-outline">Log out</button></form>
+                    {% else %}
+                    <a href="/login">Log in</a>
+                    <a href="/signup" class="btn btn-gold">Sign up</a>
+                    {% endif %}
                 </nav>
             </header>
 
@@ -318,7 +324,7 @@
                         an hour of your skill for an hour of theirs. Nobody pays.
                     </p>
                     <div class="actions">
-                        <a href="#" class="btn btn-gold">Sign up</a>
+                        <a href="/signup" class="btn btn-gold">Sign up</a>
                         <a href="#how-it-works" class="btn btn-outline">How it works</a>
                     </div>
                 </div>
@@ -425,7 +431,7 @@
                 <h2>Have something to teach?</h2>
                 <p>Put up your first flyer. It takes about two minutes.</p>
             </div>
-            <a href="#" class="btn btn-blue">Sign up</a>
+            <a href="/signup" class="btn btn-blue">Sign up</a>
         </section>
 
     </main>
