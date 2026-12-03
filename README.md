@@ -12,7 +12,7 @@ frontend build step.
 
 - Create an account, then log in and out.
 - Set up a profile with the skills you can teach and the ones you want to learn.
-- Browse and serach other members.
+- Browse and search other members.
 - Get matched with people where the trade goes both ways.
 - Everything is saved in a SQLite database (`learnswap.db`).
 
