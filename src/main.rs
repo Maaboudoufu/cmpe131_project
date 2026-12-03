@@ -43,6 +43,7 @@ async fn main() {
         .route("/signup", get(routes::pages::signup_page).post(routes::auth::signup_post))
         .route("/login", get(routes::pages::login_page).post(routes::auth::login_post))
         .route("/logout", post(routes::auth::logout))
+        .route("/profile", get(routes::pages::profile_page).post(routes::pages::profile_post))
         .nest_service("/static/images", ServeDir::new("./static/images"))
         .with_state(state);
 
