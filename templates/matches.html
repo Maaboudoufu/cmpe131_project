@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Matches — LearnSwap{% endblock %}
+{% block content %}
+<h1>Your matches</h1>
+<p class="sub">People you could trade with: you teach something they want, and they teach something you want.</p>
+<ul class="cards">
+    {% for m in matches %}
+    <li class="card">
+        <h2>{{ m.username }}</h2>
+        <p><strong>Teaches:</strong> {{ m.teach | join(", ") }}</p>
+        <p><strong>Wants:</strong> {{ m.want | join(", ") }}</p>
+    </li>
+    {% else %}
+    <p>No matches yet. Add more skills on your profile or browse members to find people to trade with.</p>
+    {% endfor %}
+</ul>
+{% endblock %}

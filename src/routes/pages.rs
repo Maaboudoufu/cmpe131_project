@@ -100,6 +100,22 @@ pub async fn members_page(
     Html(render(&state, "members.html", ctx))
 }
 
+pub async fn matches_page(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Result<Html<String>, Redirect> {
+    let Some(user) = current_user(&state, &headers) else {
+        return Err(Redirect::to("/login"));
+    };
+    let matches = state.db.find_matches(&user).unwrap_or_default();
+    let ctx = Ctx {
+        user: Some(user),
+        matches,
+        ..Default::default()
+    };
+    Ok(Html(render(&state, "matches.html", ctx)))
+}
+
 // helper used by auth handlers to render an error page
 pub fn render_error_page(state: &AppState, template: &str, user: Option<crate::models::User>, error: &str, teach: &str, want: &str) -> Html<String> {
     let ctx = Ctx {
