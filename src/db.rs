@@ -2,6 +2,7 @@ use crate::models::{parse_skills, User};
 use rusqlite::{Connection, Result as SqlResult};
 use std::sync::Mutex;
 
+// the tables we need
 const SCHEMA: &str = "
 CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -18,11 +19,13 @@ CREATE TABLE IF NOT EXISTS sessions (
 );
 ";
 
+// the sqlite wrapper
 pub struct Db {
     conn: Mutex<Connection>,
 }
 
 impl Db {
+    // open the db file and make sure the tables exist
     pub fn open(path: &str) -> SqlResult<Self> {
         let conn = Connection::open(path)?;
         conn.execute_batch(SCHEMA)?;
@@ -31,6 +34,7 @@ impl Db {
         })
     }
 
+    // convert db row into a User
     fn row_to_user(row: &rusqlite::Row) -> SqlResult<User> {
         let teach: String = row.get(3)?;
         let want: String = row.get(4)?;
@@ -43,6 +47,7 @@ impl Db {
         })
     }
 
+    // adds a new user to the db
     pub fn create_user(&self, username: &str, password_hash: &str) -> SqlResult<i64> {
         let conn = self.conn.lock().unwrap();
         conn.execute(
@@ -52,6 +57,7 @@ impl Db {
         Ok(conn.last_insert_rowid())
     }
 
+    // get user by name
     pub fn find_user_by_username(&self, username: &str) -> SqlResult<Option<User>> {
         let conn = self.conn.lock().unwrap();
         let mut stmt = conn.prepare("SELECT id, username, password_hash, teach, want FROM users WHERE username = ?1")?;
@@ -62,6 +68,7 @@ impl Db {
         }
     }
 
+    // looks up a user by their id
     pub fn find_user_by_id(&self, id: i64) -> SqlResult<Option<User>> {
         let conn = self.conn.lock().unwrap();
         let mut stmt = conn.prepare("SELECT id, username, password_hash, teach, want FROM users WHERE id = ?1")?;
@@ -72,6 +79,7 @@ impl Db {
         }
     }
 
+    // save the new skills
     pub fn update_profile(&self, id: i64, teach: &str, want: &str) -> SqlResult<()> {
         let conn = self.conn.lock().unwrap();
         conn.execute(
@@ -81,6 +89,7 @@ impl Db {
         Ok(())
     }
 
+    // gets all users, optionally filtered by search
     pub fn list_members(&self, query: &str) -> SqlResult<Vec<User>> {
         let conn = self.conn.lock().unwrap();
         let mut stmt = conn.prepare("SELECT id, username, password_hash, teach, want FROM users")?;
@@ -102,6 +111,7 @@ impl Db {
         Ok(members)
     }
 
+    // make session for a user
     pub fn create_session(&self, user_id: i64) -> SqlResult<String> {
         let token = uuid::Uuid::new_v4().to_string();
         let conn = self.conn.lock().unwrap();
@@ -112,6 +122,7 @@ impl Db {
         Ok(token)
     }
 
+    // get the user from the session token
     pub fn user_by_session(&self, token: &str) -> SqlResult<Option<User>> {
         let conn = self.conn.lock().unwrap();
         let mut stmt = conn.prepare(
@@ -124,6 +135,7 @@ impl Db {
         }
     }
 
+    // removes a session
     pub fn delete_session(&self, token: &str) -> SqlResult<()> {
         let conn = self.conn.lock().unwrap();
         conn.execute("DELETE FROM sessions WHERE token = ?1", [token])?;
@@ -131,6 +143,7 @@ impl Db {
     }
 
     // people you could trade with: you teach something they want AND they teach something you want
+    // both ways trade check
     pub fn find_matches(&self, user: &User) -> SqlResult<Vec<User>> {
         let all = self.list_members("")?;
         let mut matches = Vec::new();
@@ -151,12 +164,14 @@ impl Db {
         Ok(matches)
     }
 
+    // counts users
     pub fn count_users(&self) -> SqlResult<i64> {
         let conn = self.conn.lock().unwrap();
         conn.query_row("SELECT COUNT(*) FROM users", [], |row| row.get(0))
     }
 }
 
+// test stuff
 #[cfg(test)]
 mod tests {
     use super::*;

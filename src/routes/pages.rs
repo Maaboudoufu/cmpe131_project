@@ -8,6 +8,7 @@ use axum::{
 };
 use serde::Deserialize;
 
+// homepage
 pub async fn home_handler(State(state): State<AppState>, headers: HeaderMap) -> Html<String> {
     let ctx = Ctx {
         user: current_user(&state, &headers),
@@ -16,6 +17,7 @@ pub async fn home_handler(State(state): State<AppState>, headers: HeaderMap) -> 
     Html(render(&state, "index.html", ctx))
 }
 
+// signup page
 pub async fn signup_page(State(state): State<AppState>, headers: HeaderMap) -> Html<String> {
     let ctx = Ctx {
         user: current_user(&state, &headers),
@@ -24,6 +26,7 @@ pub async fn signup_page(State(state): State<AppState>, headers: HeaderMap) -> H
     Html(render(&state, "signup.html", ctx))
 }
 
+// login page
 pub async fn login_page(State(state): State<AppState>, headers: HeaderMap) -> Html<String> {
     let ctx = Ctx {
         user: current_user(&state, &headers),
@@ -32,6 +35,7 @@ pub async fn login_page(State(state): State<AppState>, headers: HeaderMap) -> Ht
     Html(render(&state, "login.html", ctx))
 }
 
+// show the profile page
 pub async fn profile_page(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -49,11 +53,13 @@ pub async fn profile_page(
 }
 
 #[derive(Deserialize)]
+// the form data
 pub struct ProfileForm {
     teach: String,
     want: String,
 }
 
+// save the profile
 pub async fn profile_post(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -78,10 +84,12 @@ pub async fn profile_post(
 }
 
 #[derive(Deserialize, Default)]
+// the search query
 pub struct SearchParams {
     q: Option<String>,
 }
 
+// show members, with search
 pub async fn members_page(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -100,6 +108,7 @@ pub async fn members_page(
     Html(render(&state, "members.html", ctx))
 }
 
+// show your matches
 pub async fn matches_page(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -117,6 +126,7 @@ pub async fn matches_page(
 }
 
 // helper used by auth handlers to render an error page
+// render page with error
 pub fn render_error_page(state: &AppState, template: &str, user: Option<crate::models::User>, error: &str, teach: &str, want: &str) -> Html<String> {
     let ctx = Ctx {
         user,

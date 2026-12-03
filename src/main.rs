@@ -17,9 +17,12 @@ pub struct AppState {
     pub db: Arc<db::Db>,
 }
 
+// start the server
 #[tokio::main]
 async fn main() {
+    // template setup
     let mut env = Environment::new();
+    // compile the templates into the binary
     for (name, src) in [
         ("index.html", include_str!("../templates/index.html")),
         ("base.html", include_str!("../templates/base.html")),
@@ -33,13 +36,14 @@ async fn main() {
     }
 
     // keep the sqlite db in a folder that docker can mount a volume on
-    std::fs::create_dir_all("data").unwrap();
+    std::fs::create_dir_all("data").unwrap(); // make sure folder exists
 
     let state = AppState {
         env: Arc::new(env),
         db: Arc::new(db::Db::open("data/learnswap.db").unwrap()),
     };
 
+    // the routes
     let app = Router::new()
         .route("/", get(routes::pages::home_handler))
         .route("/health", get(routes::health::health))
@@ -52,7 +56,9 @@ async fn main() {
         .nest_service("/static/images", ServeDir::new("./static/images"))
         .with_state(state);
 
+    // port is hard coded for now
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await.unwrap();
 
+    // go
     axum::serve(listener, app).await.unwrap();
 }
