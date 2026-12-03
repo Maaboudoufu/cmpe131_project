@@ -1,5 +1,8 @@
 # LearnSwap
 
+<img width="1497" height="747" alt="image" src="https://github.com/user-attachments/assets/4532d283-f2d7-475e-ac76-d13912b8a9b3" />
+
+
 LearnSwap is a site where people trade skills.
 You list what you can teach and what you want to learn, and LearnSwap pairs you
 with someone only if you can each teach the other something.
