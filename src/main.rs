@@ -32,9 +32,12 @@ async fn main() {
         env.add_template(name, src).unwrap();
     }
 
+    // keep the sqlite db in a folder that docker can mount a volume on
+    std::fs::create_dir_all("data").unwrap();
+
     let state = AppState {
         env: Arc::new(env),
-        db: Arc::new(db::Db::open("learnswap.db").unwrap()),
+        db: Arc::new(db::Db::open("data/learnswap.db").unwrap()),
     };
 
     let app = Router::new()

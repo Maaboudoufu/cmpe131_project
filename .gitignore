@@ -8,8 +8,7 @@
 /.tailwind/
 
 # Local SQLite database
-learnswap.db
-learnswap.db-*
+data/
 
 # Secrets
 .env

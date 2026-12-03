@@ -14,7 +14,7 @@ frontend build step.
 - Set up a profile with the skills you can teach and the ones you want to learn.
 - Browse and search other members.
 - Get matched with people where the trade goes both ways.
-- Everything is saved in a SQLite database (`learnswap.db`).
+- Everything is saved in a SQLite database (`data/learnswap.db`).
 
 ## Run locally
 
@@ -58,5 +58,5 @@ Dockerfile         Multi-stage build
 
 ```bash
 docker build -t learnswap .
-docker run -d -p 80:3000 learnswap
+docker run -d -p 80:3000 -v learnswap-data:/app/data learnswap
 ```
